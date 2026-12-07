@@ -1,0 +1,17 @@
+{
+ "at": "2026-12-05T11:43:55.502Z",
+ "b0": 19.991,
+ "b1": 19.991,
+ "results": [
+  {
+   "n": "G wrong-network wallet: clear error, intent not consumed",
+   "p": true,
+   "d": "client: Failed to create payment payload: No network/scheme registered for x402 version: 2 which c; intent pending"
+  },
+  {
+   "n": "Z on-chain debit matches payments exactly (no double charge)",
+   "p": true,
+   "d": "buyer -0, expected 0.000"
+  }
+ ]
+}

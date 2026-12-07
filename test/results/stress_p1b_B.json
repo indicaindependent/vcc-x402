@@ -1,0 +1,17 @@
+{
+ "at": "2026-12-05T11:48:53.623Z",
+ "b0": 19.91,
+ "b1": 19.909,
+ "results": [
+  {
+   "n": "B handler failure: retried 3x, then refund flagged",
+   "p": true,
+   "d": "status paid attempts 4 refund_needed true"
+  },
+  {
+   "n": "Z on-chain debit matches payments exactly (no double charge)",
+   "p": true,
+   "d": "buyer -0.001, expected 0.001"
+  }
+ ]
+}

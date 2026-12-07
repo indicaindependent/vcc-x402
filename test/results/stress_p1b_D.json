@@ -1,0 +1,17 @@
+{
+ "at": "2026-12-05T11:44:37.155Z",
+ "b0": 19.991,
+ "b1": 19.991,
+ "results": [
+  {
+   "n": "D intent spam: per-user cap 20 / 10 min",
+   "p": true,
+   "d": "200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,429,429"
+  },
+  {
+   "n": "Z on-chain debit matches payments exactly (no double charge)",
+   "p": true,
+   "d": "buyer -0, expected 0.000"
+  }
+ ]
+}

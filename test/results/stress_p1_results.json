@@ -1,0 +1,54 @@
+{
+ "at": "2026-12-05T11:31:46.704Z",
+ "b0": 19.999,
+ "b1": 19.994,
+ "s0": 0.001,
+ "s1": 0.006,
+ "results": [
+  {
+   "name": "1 happy path pays + fulfils",
+   "pass": true,
+   "detail": "http 200 status fulfilled result \"echo: hello\" tx 0x845074c4bc2e9e2eda08e41642bdd1cbcc11eb4eaf41e5925daa0547c9b064f1"
+  },
+  {
+   "name": "2 repeat pay on settled intent is refused",
+   "pass": true,
+   "detail": "http 200 already_paid=true"
+  },
+  {
+   "name": "3 concurrent double-pay settles once",
+   "pass": true,
+   "detail": "A 200 fulfilled/true  B 200 fulfilled/"
+  },
+  {
+   "name": "4 replayed signature on another intent is refused",
+   "pass": true,
+   "detail": "http 402 status undefined error invalid_exact_evm_nonce_already_used"
+  },
+  {
+   "name": "5 handler failure leaves paid-not-fulfilled",
+   "pass": true,
+   "detail": "http 200 status paid tx 0x1200a74389d5e86f19cd3fed698aada9a402928cb3c18cade57550adf591e011"
+  },
+  {
+   "name": "6 unfunded wallet is refused",
+   "pass": false,
+   "detail": "http 200 error undefined"
+  },
+  {
+   "name": "7 agent lane pays + returns result",
+   "pass": true,
+   "detail": "http 200 {\"ok\":true,\"result\":\"echo: agent\"}"
+  },
+  {
+   "name": "8 forged pay link refused",
+   "pass": true,
+   "detail": "http 404"
+  },
+  {
+   "name": "9 on-chain: buyer debit == seller credit, no double charge",
+   "pass": true,
+   "detail": "buyer -0.005 seller +0.005 expected 0.005 (5 payments x $0.001)"
+  }
+ ]
+}

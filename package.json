@@ -1,0 +1,32 @@
+{
+  "name": "vcc-x402",
+  "version": "0.1.0",
+  "description": "Open-source x402 micropayment middleware for Discord, built for VCC. Non-custodial USDC payments behind slash commands.",
+  "main": "src/index.ts",
+  "scripts": {
+    "build": "esbuild src/index.ts --bundle --format=esm --platform=node --minify --external:cloudflare:workers --outfile=dist/worker.js",
+    "test:sim": "node test/discord_sim.mjs",
+    "test:stress": "node test/stress_p1.mjs && node test/stress_p1b.mjs"
+  },
+  "keywords": [
+    "x402",
+    "discord",
+    "micropayments",
+    "usdc",
+    "base",
+    "cloudflare-workers",
+    "hono"
+  ],
+  "license": "Apache-2.0",
+  "dependencies": {
+    "@x402/core": "^2.33.0",
+    "@x402/evm": "^2.33.0",
+    "@x402/fetch": "^2.33.0",
+    "@x402/hono": "^2.33.0",
+    "hono": "^4.13.23",
+    "viem": "^2.58.10"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261203.1"
+  }
+}

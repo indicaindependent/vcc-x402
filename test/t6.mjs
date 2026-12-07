@@ -1,0 +1,16 @@
+import fs from "node:fs";
+import { wrapFetchWithPaymentFromConfig } from "@x402/fetch";
+import { ExactEvmScheme } from "@x402/evm/exact/client";
+import { privateKeyToAccount, generatePrivateKey } from "viem/accounts";
+import { createPublicClient, http, erc20Abi } from "viem"; import { baseSepolia } from "viem/chains";
+const S = JSON.parse(fs.readFileSync((process.env.X402_TEST_SECRETS || "./.secrets.json")));
+const acct = privateKeyToAccount(generatePrivateKey());
+const c = createPublicClient({ chain: baseSepolia, transport: http("https://sepolia.base.org") });
+const bal = Number(await c.readContract({ address: "0x036CbD53842c5426634e7929541eC2318f3dCF7e", abi: erc20Abi, functionName: "balanceOf", args: [acct.address] })) / 1e6;
+const ua = (u, i) => u instanceof Request ? fetch(new Request(u, { headers: new Headers([...u.headers, ["user-agent", "vcc-x402-test/0.1"]]) })) : fetch(u, { ...(i||{}), headers: { ...(i?.headers||{}), "user-agent": "vcc-x402-test/0.1" } });
+const it = await (await ua((process.env.X402_BASE || "http://127.0.0.1:8787") + "/intents", { method: "POST", headers: { "content-type": "application/json", authorization: "Bearer " + S.BOT_SECRET }, body: JSON.stringify({ user_id: (process.env.TEST_USER_ID || "100000000000000001"), guild_id: "1234567890", command: "echo", args: { text: "broke" } }) })).json();
+const f = wrapFetchWithPaymentFromConfig(ua, { schemes: [{ network: "eip155:84532", client: new ExactEvmScheme(acct) }] });
+const r = await f(it.pay_url + "/settle", { method: "POST" }).catch(e => ({ status: "throw", json: async () => ({ error: String(e.message).slice(0, 150) }) }));
+const j = await r.json();
+const st = await (await ua(it.pay_url + "/state")).json();
+console.log(`${(r.status !== 200 && st.status === "pending") ? "PASS" : "FAIL"} 6 unfunded wallet refused :: wallet bal ${bal} http ${r.status} error ${j.error} intent status after ${st.status}`);

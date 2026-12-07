@@ -1,0 +1,1 @@
+2026-12-07T21:35:54Z PASS 6 unfunded wallet refused :: wallet bal 0 http 402 error invalid_exact_evm_insufficient_balance intent status after pending (re-run of case 6 that failed in stress_p1_results.json on 2026-12-05)

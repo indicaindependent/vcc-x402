@@ -1,0 +1,17 @@
+{
+ "at": "2026-12-05T11:43:45.744Z",
+ "b0": 19.992,
+ "b1": 19.991,
+ "results": [
+  {
+   "n": "C underpaying signature ($0.001 for a $0.01 intent) refused",
+   "p": true,
+   "d": "http 402 invalid_exact_evm_payload_authorization_value_mismatch intent pending"
+  },
+  {
+   "n": "Z on-chain debit matches payments exactly (no double charge)",
+   "p": true,
+   "d": "buyer -0.001, expected 0.001"
+  }
+ ]
+}

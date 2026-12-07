@@ -1,0 +1,17 @@
+{
+ "at": "2026-12-05T11:43:34.304Z",
+ "b0": 19.993,
+ "b1": 19.992,
+ "results": [
+  {
+   "n": "A facilitator down mid-settle -> locked, then auto-reconciled once",
+   "p": true,
+   "d": "first 502 settle_unknown; after reconcile fulfilled (reconciled: settled on retry) tx 0xe42f26e7e06e7d17ed6b754712ede797217a52442f8845e25dcfe764ba5d482e"
+  },
+  {
+   "n": "Z on-chain debit matches payments exactly (no double charge)",
+   "p": true,
+   "d": "buyer -0.001, expected 0.001"
+  }
+ ]
+}
