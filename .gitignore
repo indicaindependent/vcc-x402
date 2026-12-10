@@ -4,3 +4,5 @@ dist/
 .dev.vars
 *.env
 .wrangler/
+pay-demo/
+__pycache__/
