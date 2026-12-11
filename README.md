@@ -129,9 +129,10 @@ repository's Security tab and choose "Report a vulnerability". Details: [SECURIT
 
 ## A VCC release
 
-x402 is **VCC-001**, the first release from **VCC on discord**. VCC borrows the craft of the old release scene
-(group tags, NFOs, greets, friendly rivalry) and keeps everything else legal and open: real source, real licences
-and claims you can test. VCC-002 is [Lanewire](https://github.com/indicaindependent/vcc-lanewire).
+x402 is **VCC-001**, the first release from **VCC on discord**. Vibe coding is the new release scene, and VCC
+ships in it: real source, real licences and claims you can test. VCC-002 is
+[Lanewire](https://github.com/indicaindependent/vcc-lanewire). Want to release your own tools under your own
+brand? Start with **[the VCC hub](https://github.com/indicaindependent/vcc)**.
 
 ```
 VCC // ship it again.
